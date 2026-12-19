@@ -57,8 +57,7 @@ export const seismicKh = (pga) => 0.5 * pga;
  * Evaluate one site at one instant.
  * past: hourly rain array ending now. theta: volumetric soil moisture (m3/m3) now.
  */
-export function evaluate({ geology, slopeDeg, past, theta, kh = 0, citizen = 0, model }) {
-  const thetaR = 0.12;
+export function evaluate({ geology, slopeDeg, past, theta, kh = 0, citizen = 0, model, thetaR = 0.12 }) {
   const mSoil = clamp((theta - thetaR) / (geology.thetaSat - thetaR));
   const r72 = sum(past, 72), r168 = sum(past, 168);
   // Saturation blends the soil-moisture signal with an antecedent-rainfall wetness index.
